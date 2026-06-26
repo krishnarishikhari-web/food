@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRIZZ</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0 ;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+.header{
+height:60px;
+background:#ffffff;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 16px;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+margin:0 50px 0 50px;
+}
+
+.left{
+display:flex;
+align-items:center;
+gap:16px;
+}
+
+.menu{
+font-size:22px;
+cursor:pointer;
+color:#222;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#e53935;
+}
+
+.location{
+display:flex;
+align-items:center;
+gap:8px;
+background:#fff1f1;
+border:1px solid #f4c8c8;
+padding:7px 14px;
+border-radius:10px;
+color:#e53935;
+font-size:14px;
+cursor:pointer;
+}
+
+.search-box{
+flex:1;
+max-width:580px;
+margin:0 40px;
+position:relative;
+border-color:#e35b5b;
+}
+
+.search-box input{
+width:100%;
+height:38px;
+border:2px solid #e35b5b;
+border-radius:25px;
+padding:0 45px 0 18px;
+font-size:14px;
+outline:none;
+}
+
+.search-box input:focus{
+border-color:#e53935;
+}
+
+.search-box i{
+position:absolute;
+right:18px;
+top:50%;
+transform:translateY(-50%);
+color:#666;
+font-size:18px;
+cursor:pointer;
+}
+
+.right{
+display:flex;
+align-items:center;
+gap:24px;
+}
+
+.item{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:15px;
+cursor:pointer;
+color:#222;
+transition:.3s;
+}
+
+.item:hover{
+color:#e53935;
+}
+
+.item {
+font-size:14px;
+}
+
+.item i{
+font-size:16px;
+}
+/* ================= CATEGORY SECTION ================= */
+
+.categories{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:32px;
+
+    margin:20px 50px 0 50px; 
+            /* Header-க்கு கீழே gap இல்லை */
+    padding:16px 24px;
+
+    background:#ffffff;
+
+    border:1.5px solid #e35b5b;   /* கொஞ்சம் dark red */
+    border-radius:16px;
+  
+}
+.category-card{
+    width:145px;
+    height:112px;
+
+    background:#ffffff;
+
+    border:1.5px solid #cfcfcf;   /* Border கொஞ்சம் dark */
+
+    border-radius:14px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+    transition:0.3s ease;
+
+    position:relative;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.category-card:hover{
+    transform:translateY(-5px);
+    border-color:#e53935;
+    box-shadow:0 8px 18px rgba(229,57,53,.15);
+}
+
+.icon-circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#fff1f1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:10px;
+}
+
+.icon-circle i{
+    font-size:22px;
+    color:#e53935;
+}
+
+.category-card h3{
+    font-size:15px;
+    color:#222;
+    font-weight:600;
+}
+
+/* Hover */
+
+.category-card:hover .icon-circle{
+    background:#e53935;
+}
+
+.category-card:hover .icon-circle i{
+    color:#fff;
+}
+
+/* Vertical Separator */
+
+.category-card:not(:last-child)::after{
+    content:"";
+    position:absolute;
+
+    right:-17px;
+    top:1px;
+    
+    height:110px;
+    width:1.5px;
+
+    background:#e53935;   /* Light Red */
+
+    border-radius:4px;
+}
+
+/* ================= HERO SLIDER ================= */
+
+.hero-slider{
+    width:92%;
+    margin:20px auto;
+    height:360px;
+    border-radius:30px;
+    overflow:hidden; /* முக்கிய fix */
+    position:relative;
+}
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .8s ease;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:zoomEffect 8s linear infinite;
+}
+
+@keyframes zoomEffect{
+
+0%{
+transform:scale(1);
+}
+
+100%{
+transform:scale(1.05);
+}
+
+}
+
+.hero-content{
+
+position:absolute;
+
+left:70px;
+top:50%;
+
+transform:translateY(-50%);
+
+max-width:500px;
+
+color:#222;
+
+z-index:2;
+
+animation:fadeLeft .9s ease;
+
+}
+
+@keyframes fadeLeft{
+
+from{
+
+opacity:0;
+transform:translate(-40px,-50%);
+
+}
+
+to{
+
+opacity:1;
+transform:translate(0,-50%);
+
+}
+
+}
+
+.hero-content h1{
+
+font-size:48px;
+font-weight:700;
+margin-bottom:18px;
+line-height:1.2;
+
+}
+
+.hero-content p{
+
+font-size:18px;
+color:#555;
+margin-bottom:28px;
+line-height:1.7;
+
+}
+
+.hero-btn{
+
+display:inline-block;
+
+padding:14px 34px;
+
+background:#e53935;
+color:#fff;
+
+text-decoration:none;
+
+border-radius:35px;
+
+font-size:16px;
+
+font-weight:bold;
+
+transition:.35s;
+
+}
+
+.hero-btn:hover{
+
+background:#c62828;
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 24px rgba(229,57,53,.25);
+
+}
+
+.slider-dots{
+    position:absolute;
+    bottom:10px;   /* முக்கிய மாற்றம் */
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:8px;
+    z-index:20;
+}
+
+.dot{
+    width:10px;
+    height:6px;
+    border-radius:10px;
+    background:#fff;
+    cursor:pointer;
+    transition:0.3s;
+    opacity:0.6;
+}
+
+.dot.active{
+    width:24px;
+    background:#e53935;
+    opacity:1;
+}
+
+@media(max-width:992px){
+
+.hero-slider{
+
+height:420px;
+ overflow:visible;
+    padding-bottom:35px;
+}
+
+
+.hero-content{
+
+left:40px;
+max-width:420px;
+
+}
+
+.hero-content h1{
+
+font-size:36px;
+
+}
+
+.hero-content p{
+
+font-size:16px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-slider{
+
+height:320px;
+margin:15px;
+
+width:calc(100% - 30px);
+
+}
+
+.hero-content{
+
+left:20px;
+right:20px;
+
+max-width:260px;
+
+}
+
+.hero-content h1{
+
+font-size:24px;
+
+}
+
+.hero-content p{
+
+font-size:14px;
+margin-bottom:18px;
+
+}
+
+.hero-btn{
+
+padding:10px 24px;
+font-size:14px;
+
+}
+
+}
+
+/* ================= BEST SELLING FOODS ================= */
+
+.best-selling{
+    margin:40px 50px;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+.section-title h2{
+    font-size:34px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:6px;
+}
+
+.section-title p{
+    font-size:15px;
+    color:#666;
+}
+
+.top-foods{
+    display:flex;
+    gap:24px;
+    margin-bottom:24px;
+}
+
+.bottom-foods{
+    display:flex;
+    gap:24px;
+}
+
+.food-card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+    border:2px solid transparent;
+
+    transition:all .35s ease;
+    position:relative;
+}
+
+.food-card.large{
+    width:calc(50% - 12px);
+}
+
+.food-card.small{
+    width:calc(33.333% - 16px);
+}
+
+.food-card img{
+    width:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.food-card.large img{
+    height:280px;
+}
+
+.food-card.small img{
+    height:220px;
+}
+
+.food-info{
+    padding:16px;
+    text-align:center;
+}
+
+.food-info h3{
+    font-size:20px;
+    font-weight:600;
+    color:#222;
+    margin-bottom:12px;
+}
+
+.order-btn{
+    display:inline-block;
+    padding:10px 22px;
+    background:#e53935;
+    color:#fff;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.order-btn:hover{
+    background:#c62828;
+}
+.food-card:hover{
+
+    transform:scale(1.03);
+
+    border-color:#e53935;
+
+    box-shadow:
+    0 0 12px rgba(229,57,53,.35),
+    0 0 24px rgba(229,57,53,.20),
+    0 10px 25px rgba(0,0,0,.12);
+
+}
+.badge{
+
+    position:absolute;
+
+    top:12px;
+    left:12px;
+
+    background:#ffffff;
+
+    color:#222;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+    font-weight:600;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+
+    z-index:5;
+
+}
+
+/* ================= POPULAR CUISINES ================= */
+
+.cuisine-zone{
+    margin:50px;
+}
+
+.cuisine-top h2{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.cuisine-tabs{
+    display:flex;
+    gap:12px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.cuisine-tab{
+    padding:10px 22px;
+    border:none;
+    border-radius:30px;
+    background:#ffffff;
+    border:2px solid #e53935;
+    color:#e53935;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.cuisine-tab.active{
+    background:#e53935;
+    color:#fff;
+}
+
+.cuisine-wrapper{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.cuisine-track{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.cuisine-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    position:relative;
+    transition:.35s;
+    border:2px solid transparent;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.cuisine-card:hover{
+    transform:scale(1.03);
+
+    border-color:#e53935;
+
+    box-shadow:
+    0 0 12px rgba(229,57,53,.35),
+    0 0 25px rgba(229,57,53,.20),
+    0 10px 25px rgba(0,0,0,.12);
+}
+
+.cuisine-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.cuisine-info{
+    padding:15px;
+}
+
+.cuisine-info h3{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.cuisine-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cuisine-price{
+    color:#e53935;
+    font-weight:bold;
+}
+
+.cuisine-rating{
+    color:#ff9800;
+}
+
+.cuisine-heart{
+    position:absolute;
+    top:12px;
+    right:12px;
+
+    width:38px;
+    height:38px;
+
+    background:#fff;
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.cuisine-arrow{
+    width:48px;
+    height:48px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#e53935;
+    color:#fff;
+
+    cursor:pointer;
+    font-size:18px;
+}
+
+@media(max-width:1100px){
+
+    .cuisine-track{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .cuisine-zone{
+        margin:20px;
+    }
+
+    .cuisine-track{
+        grid-template-columns:1fr;
+    }
+
+}
+
+.fav-toast{
+
+    position:fixed;
+
+    top:35px;
+    left:50%;
+    transform:translateX(-50%) translateY(-40px);
+
+    min-width:360px;
+
+    padding:16px 28px;
+
+    background:#ffffff;
+    color:#222;
+
+    border-radius:50px;
+
+    text-align:center;
+
+    font-size:16px;
+    font-weight:600;
+
+    border:1px solid #ececec;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    opacity:0;
+
+    transition:all .35s ease;
+
+    z-index:9999;
+}
+
+.fav-toast.show{
+
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+
+}
+.cuisine-heart{
+    transition:.3s;
+}
+
+.cuisine-heart.active{
+    animation:heartPop .35s ease;
+}
+
+@keyframes heartPop{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.35);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+.cuisine-heart.active i{
+    color:#e53935;
+    font-weight:900;
+}
+
+.app-banner{
+    margin:50px;
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+}
+
+.app-banner img{
+    width:100%;
+    display:block;
+}
+/* Download Button */
+.download-btn{
+    position:absolute;
+
+    /* Image-ல இருந்த original button location */
+    left:60px;
+    bottom:42px;
+
+    width:350px;
+    height:100px;
+
+    background:#fff;
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+
+    text-decoration:none;
+
+    color:#b40000;
+    font-size:24px;
+    font-weight:700;
+
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+
+    transition:.3s;
+}
+
+.download-btn:hover{
+    transform:translateY(-3px);
+}
+
+.download-btn span{
+    font-size:40px;
+    line-height:1;
+}
+  
+.cities-heading{
+    font-size:34px;
+    font-weight:700;
+    margin:60px 50px 30px;
+    color:#111;
+    letter-spacing:0.2px;
+}
+.cities-grid{
+    margin: 0 50px;   /* LEFT + RIGHT gap */
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+
+}
+
+.city-box{
+    height:70px;
+    border:1px solid #c2c2c2;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+}
+
+.extra{
+    display:none;
+}
+
+/* toggle buttons */
+.toggle-slot{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.toggle-slot button{
+    border:none;
+    background:none;
+    color:red;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.hide{
+    display:none;
+}
+
+.main-container {
+    position: relative;
+    margin: 60px auto; 
+    
+    /* ஸ்க்ரீன் எட்ஜில் இருந்து இருபுறமும் 50px கேப் வர (50px + 50px = 100px கழிக்கப்பட்டுள்ளது) */
+    width: calc(100% - 100px); 
+}
+/* Gift box placed over the border line */
+.gift-box {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 85px;
+    background-color: #f4f4f5;
+    border: 4px solid #b71c1c;
+    border-radius: 16px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Perfect 800x450 Rectangular Box */
+/* உங்க CSS-ல் இந்த இடத்தை மட்டும் மாற்றுங்கள் */
+.rectangular-box {
+    background-color: #f4f4f5;
+    border: 4px solid #b71c1c;
+    border-radius: 24px;
+    padding: 50px 40px 30px 40px;
+    
+    /* இங்க வித்-ஐ 100% ஆக்கியாச்சு, ஹைட் 320px அப்படியே இருக்கும் */
+    width: 100%; 
+    height: 320px; 
+    
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+.title {
+    color: #b71c1c;
+    font-size: 36px;
+    font-weight: 900;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #b71c1c;
+    font-size: 16px;
+    margin-bottom: 40px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+/* Capsule-shaped Red Button */
+.start-search-btn {
+    background-color: #b71c1c;
+    color: #ffffff;
+    border: none;
+    padding: 16px 60px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    display: inline-block;
+    min-width: 280px;
+}
+
+.start-search-btn:hover {
+    background-color: #8f1414;
+    transform: scale(1.02);
+}
+
+/* Offers Section */
+.offers-display {
+    margin-top: 30px;
+    display: none;
+    text-align: left;
+    width: 100%;
+}
+
+.offer-card {
+    background-color: #ffebee;
+    border-left: 5px solid #b71c1c;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    color: #b71c1c;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+
+
+/* Main Red Section - Height Reduced & Width Extended */
+.customer-stories-section.red-theme {
+    width: calc(100% - 100px);
+    margin: 60px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    background-color: #b71c1c;
+    border-radius: 24px;
+    padding: 35px 0 25px 0; /* Reduced padding to lower overall height */
+    box-sizing: border-box;
+}
+
+.stories-title {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92%;
+    margin: 0 auto;
+}
+
+.stories-container {
+    display: flex;
+    gap: 30px; /* Increased gap for better spacing */
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+}
+
+/* Bigger & Wider Review Boxes */
+.story-card {
+    flex: 0 0 calc((100% - 60px) / 3); /* Fits exactly 3 wider cards */
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 35px 30px; /* Increased padding inside the box */
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Food Icon Perfectly Centered on Top of Ratings */
+.food-icon-center {
+    font-size: 42px; /* Bigger food item */
+    margin: 0 auto 12px auto;
+    display: block;
+}
+
+.rating-stars {
+    color: #ffb300;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.review-date {
+    color: #888888;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* Review Text with Red Quotation Marks */
+.review-text {
+    color: #4f4f4f;
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 15px;
+    min-height: 65px;
+    position: relative;
+    padding: 0 10px;
+}
+
+.review-text::before {
+    content: "\201C";
+    color: #b71c1c;
+    font-size: 28px;
+    font-weight: 900;
+    position: absolute;
+    top: -12px;
+    left: -8px;
+}
+
+.review-text::after {
+    content: "\201D";
+    color: #b71c1c;
+    font-size: 28px;
+    font-weight: 900;
+    position: absolute;
+    bottom: -18px;
+    right: -8px;
+}
+
+.customer-name {
+    color: #b71c1c;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Navigation Arrow Buttons */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ffffff;
+    color: #b71c1c;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+.nav-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.prev-btn { left: -25px; }
+.next-btn { right: -25px; }
+
+@media (max-width: 950px) {
+    .story-card { flex: 0 0 calc((100% - 30px) / 2); }
+}
+@media (max-width: 650px) {
+    .story-card { flex: 0 0 100%; }
+}
+
+/* Dull White Elegant Footer Base Styling */
+.main-footer {
+    background-color: #e2e2e6; /* தூக்கலான நடுத்தர டார்க் கிரே கலர் */
+    padding: 80px 40px 40px 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-top: 1px solid #d1d1d6;
+    box-sizing: border-box;
+    margin-top: 60px;
+}
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #e2e2e6;
+}
+
+.footer-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-left {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer-center {
+    align-items: center;
+    text-align: center;
+}
+
+.footer-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.footer-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444446;
+    margin: 0 0 14px 0;
+}
+
+/* Clickable Store Badges with Smooth Scaling Effect */
+.app-downloads {
+    display: flex;
+    gap: 12px;
+}
+
+.app-link-card img {
+    height: 40px;
+    display: block;
+    border-radius: 6px;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.app-link-card:hover img {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Center Logo Link Home Interaction */
+.footer-logo-link {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.footer-brand {
+    font-size: 36px;
+    font-weight: 900;
+    color: #b71c1c;
+    text-transform: lowercase;
+    letter-spacing: -0.5px;
+    transition: transform 0.3s ease;
+}
+
+.footer-logo-link:hover .footer-brand {
+    transform: scale(1.08);
+}
+
+.copyright-text {
+    font-size: 12px;
+    color: #77777c;
+    margin: 8px 0 0 0;
+}
+
+/* Right Side: 5 Interactive Social Icons with Distinct Active Hover */
+.social-interactive-box {
+    display: flex;
+    gap: 10px;
+}
+
+.social-item-icon {
+    width: 38px;
+    height: 38px;
+    background-color: #e5e5ea;
+    color: #3a3a3c;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Individual Brand Hover Dynamic Color Shift */
+.social-item-icon:hover {
+    transform: translateY(-5px) scale(1.1);
+    color: #ffffff;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+.social-item-icon.fb:hover { background-color: #1877f2; }
+.social-item-icon.tw:hover { background-color: #000000; }
+.social-item-icon.insta:hover { background-color: #e1306c; }
+.social-item-icon.in:hover { background-color: #0077b5; }
+.social-item-icon.yt:hover { background-color: #ff0000; }
+
+/* Bottom Payment Layout Section */
+.footer-payment-bar {
+    max-width: 1300px;
+    margin: 30px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-payment-bar p {
+    font-size: 14px;
+    color: #3a3a3c; /* டெக்ஸ்ட் கலர் இன்னும் கொஞ்சம் டார்க்காக */
+    margin: 0;
+    font-weight: 700;
+}
+
+.payment-gateway-icons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.pay-card { 
+
+background-color: #ffffff; 
+border: 1px solid #e2e2e6; 
+padding: 5px 12px; 
+font-size: 11px; 
+font-weight: 700; 
+color: #55555a; 
+border-radius: 4px; 
+letter-spacing: 0.5px;
+}
+sponsiveness adjustments for fluid screens */
+@media (max-width: 850px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-left, .footer-center, .footer-right {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-payment-bar {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+.pay-card-link{
+    width:70px;
+    height:42px;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4px;
+    text-decoration:none;
+    transition:all .3s ease;
+    overflow:hidden;
+}
+
+.pay-card-link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    border-color:#b71c1c;
+}
+
+.pay-img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+/* பிராண்ட் பெயர்களுக்கான பிரத்யேக கலர் மற்றும் பான்ட் ஸ்டைல் */
+.pay-brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    font-family: 'Arial Black', Gadget, sans-serif; /* லோகோ போன்ற தோற்றம் தர */
+}
+
+/* ஒவ்வொரு பிராண்டுக்கும் தனித்துவமான கலர் தீம் */
+.visa-card .pay-brand-name {
+    color: #1a1f71; /* விசா ப்ளூ */
+    font-style: italic;
+}
+
+.master-card .pay-brand-name {
+    color: #ff5f00; /* மாஸ்டர்கார்டு ஆரஞ்சு */
+}
+
+.rupay-card .pay-brand-name {
+    color: #0c61a4; /* ரூபே ப்ளூ */
+    font-style: italic;
+}
+
+.upi-card .pay-brand-name {
+    color: #2e7d32; /* யுபிஐ கிரீன் */
+    text-transform: uppercase;
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="left">
+
+<i class="fa-solid fa-bars menu"></i>
+
+<div class="logo">
+SRIZZ
+</div>
+
+<div class="location">
+<i class="fa-solid fa-location-dot"></i>
+<span>Where to deliver?</span>
+</div>
+
+</div>
+
+<div class="search-box">
+
+<input type="text" placeholder="Search for foods">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+</div>
+
+<div class="right">
+
+<div class="item">
+<i class="fa-regular fa-credit-card"></i>
+<span>Payment</span>
+</div>
+
+<div class="item">
+<i class="fa-regular fa-heart"></i>
+<span>Wishlist</span>
+</div>
+
+<div class="item">
+<i class="fa-solid fa-cart-shopping"></i>
+<span>Cart</span>
+</div>
+
+<div class="item">
+<i class="fa-regular fa-user"></i>
+<span>Login</span>
+</div>
+
+</div>
+</header>
+
+<section class="categories">
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-bowl-food"></i>
+        </div>
+        <h3>Starters</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-plate-wheat"></i>
+        </div>
+        <h3>Main Course</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-cake-candles"></i>
+        </div>
+        <h3>Desserts</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <h3>Beverages</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-burger"></i>
+        </div>
+        <h3>Fast Foods</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+        <h3>Veg</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-drumstick-bite"></i>
+        </div>
+        <h3>Non-Veg</h3>
+    </div>
+
+    <div class="category-card">
+        <div class="icon-circle">
+            <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3>Combo Meals</h3>
+    </div>
+
+</section>
+<section class="hero-slider">
+
+    <div class="slide active">
+        <img src="images/header/header1.png" alt="Today's Special Biryani">
+
+        <div class="hero-content">
+            <h1>Today's Special Biryani</h1>
+            <p>Freshly Dum Cooked with Authentic Spices.</p>
+            <a href="#" class="hero-btn">Order Now</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="images/header/header2.png" alt="Family Combo">
+
+        <div class="hero-content">
+            <h1>Family Combo Feast</h1>
+            <p>Perfect Meals for Every Family Gathering.</p>
+            <a href="#" class="hero-btn">Explore Combo</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="images/header/header3.png" alt="Pongal Special">
+
+        <div class="hero-content">
+            <h1>Pongal Special Sweets</h1>
+            <p>Celebrate Every Moment with Traditional Sweetness.</p>
+            <a href="#" class="hero-btn">Shop Sweets</a>
+        </div>
+    </div>
+
+    <div class="slide">
+        <img src="images/header/header4.png" alt="Hot Delivery">
+
+        <div class="hero-content">
+            <h1>30 Minutes Hot Delivery</h1>
+            <p>Fresh. Fast. Delivered to Your Door.</p>
+            <a href="#" class="hero-btn">Order Online</a>
+        </div>
+    </div>
+
+    <div class="slider-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+</section>
+
+<section class="best-selling">
+
+    <div class="section-title">
+        <h2>Best Selling Foods</h2>
+        <p>Our most loved dishes, ordered again and again</p>
+    </div>
+
+    <div class="top-foods">
+
+        <div class="food-card large">
+            <span class="badge">🥇 #1 Best Seller</span>
+            <img src="images/best/best1.png" alt="Chicken Dum Biryani">
+
+            <div class="food-info">
+                <h3>Chicken Dum Biryani</h3>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="food-card large">
+            <span class="badge">🥈 #2 Best Seller</span>
+            <img src="images/best/best2.png" alt="Celebration Cake">
+
+            <div class="food-info">
+                <h3>Celebration Cake</h3>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-foods">
+
+        <div class="food-card small">
+            <span class="badge">🥉 #3 Best Seller</span>
+            <img src="images/best/best3.png" alt="Butter Chicken">
+
+            <div class="food-info">
+                <h3>Butter Chicken</h3>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="food-card small">
+            <span class="badge">⭐ #4 Popular</span>
+            <img src="images/best/best4.png" alt="Paneer Tikka">
+
+            <div class="food-info">
+                <h3>Paneer Tikka</h3>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="food-card small">
+            <span class="badge">⭐ #5 Popular</span>
+            <img src="images/best/best5.png" alt="Royal Falooda">
+
+            <div class="food-info">
+                <h3>Royal Falooda</h3>
+                <a href="#" class="order-btn">Order Now</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cuisine-zone">
+
+    <div class="cuisine-top">
+
+        <h2>Popular Cuisines</h2>
+
+        <div class="cuisine-tabs">
+
+            <button class="cuisine-tab active" data-category="indian">
+                Indian
+            </button>
+
+            <button class="cuisine-tab" data-category="chinese">
+                Chinese
+            </button>
+
+            <button class="cuisine-tab" data-category="italian">
+                Italian
+            </button>
+
+            <button class="cuisine-tab" data-category="mexican">
+                Mexican
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="cuisine-wrapper">
+
+        <button class="cuisine-arrow left-arrow">
+            <i class="fa-solid fa-angle-left"></i>
+        </button>
+
+        <div class="cuisine-track">
+
+        </div>
+
+        <button class="cuisine-arrow right-arrow">
+            <i class="fa-solid fa-angle-right"></i>
+        </button>
+
+    </div>
+
+</section>
+<div class="fav-toast" id="favToast">
+    ❤️ Added to Favorites
+</div>
+
+<section class="app-banner">
+    <img src="images/app-banner.png" alt="SRIZZ App Banner">
+
+    <a href="#" class="download-btn">
+        Download Now
+        <span>→</span>
+    </a>
+</section>
+<h2 class="cities-heading">Cities with Food Delivery</h2>
+<div class="cities-grid">
+
+    <!-- ALWAYS VISIBLE 8 ITEMS -->
+    <div class="city-box">Chennai</div>
+    <div class="city-box">Bengaluru</div>
+    <div class="city-box">Hyderabad</div>
+    <div class="city-box">Coimbatore</div>
+
+    <div class="city-box">Kochi</div>
+    <div class="city-box">Madurai</div>
+    <div class="city-box">Visakhapatnam</div>
+    <div class="city-box">Mysuru</div>
+
+    <!-- SHOW MORE SLOT (2nd row 4th box) -->
+    <div class="city-box toggle-slot" id="showMoreBox">
+        <button id="showMoreBtn">Show More ▼</button>
+    </div>
+
+    <!-- EXPANDED ITEMS -->
+    <div class="city-box extra">Vijayawada</div>
+    <div class="city-box extra">Tiruchirappalli</div>
+    <div class="city-box extra">Salem</div>
+    <div class="city-box extra">Tirunelveli</div>
+
+    <div class="city-box extra">Mangalore</div>
+    <div class="city-box extra">Kozhikode</div>
+    <div class="city-box extra">Thrissur</div>
+    <div class="city-box extra">Erode</div>
+
+    <div class="city-box extra">Nellore</div>
+    <div class="city-box extra">Tirupati</div>
+    <div class="city-box extra">Hubballi</div>
+
+    <!-- SHOW LESS SLOT (LAST ROW LAST BOX POSITION) -->
+    <div class="city-box toggle-slot hide" id="showLessBox">
+        <button id="showLessBtn">Show Less ▲</button>
+    </div>
+
+</div>
+
+<div class="main-container">
+    <div class="gift-box">🎁</div>
+
+    <div class="rectangular-box">
+        <div class="title">Find the perfect offer</div>
+        <div class="subtitle">Delicious deals delivered directly to you</div>
+        
+        <button class="start-search-btn" id="searchBtn">START SEARCH</button>
+
+        <div class="offers-display" id="offersSection">
+            <div class="offer-card">🎉 10% OFF on food orders above ₹500!</div>
+            <div class="offer-card">🔥 20% OFF on food orders above ₹1000!</div>
+        </div>
+    </div>
+</div>
+<div class="customer-stories-section red-theme">
+    <h2 class="stories-title">Customer Stories</h2>
+    
+    <div class="slider-wrapper">
+        <button class="nav-btn prev-btn" id="prevStoryBtn">&#10094;</button>
+        
+        <div class="stories-container" id="storiesContainer">
+            
+            <div class="story-card">
+                <div class="food-icon-center">🍕</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="review-date">24-06-2026</div>
+                <p class="review-text">The food was incredibly hot and delicious! Super fast delivery, strictly recommended.</p>
+                <div class="customer-name">- Ramya K.</div>
+            </div>
+
+            <div class="story-card">
+                <div class="food-icon-center">🍔</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="review-date">22-06-2026</div>
+                <p class="review-text">Best burgers in town. Packaging was clean and neat. 10/10 for the service.</p>
+                <div class="customer-name">- Abishek M.</div>
+            </div>
+
+            <div class="story-card">
+                <div class="food-icon-center">🍛</div>
+                <div class="rating-stars">★★★★☆</div>
+                <div class="review-date">19-06-2026</div>
+                <p class="review-text">Biryani quantity and piece size were perfect. The spice level was just right.</p>
+                <div class="customer-name">- Sneha R.</div>
+            </div>
+
+            <div class="story-card">
+                <div class="food-icon-center">🧋</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="review-date">18-06-2026</div>
+                <p class="review-text">Loved the cold coffee and desserts. Perfect mid-day treat, will order again.</p>
+                <div class="customer-name">- Vijay S.</div>
+            </div>
+
+            <div class="story-card">
+                <div class="food-icon-center">🍗</div>
+                <div class="rating-stars">★★★★★</div>
+                <div class="review-date">15-06-2026</div>
+                <p class="review-text">Tandoori chicken was very juicy and well cooked. Great discount options too.</p>
+                <div class="customer-name">- Rahul Verma</div>
+            </div>
+
+            <div class="story-card">
+                <div class="food-icon-center">🥞</div>
+                <div class="rating-stars">★★★★☆</div>
+                <div class="review-date">12-06-2026</div>
+                <p class="review-text">Breakfast combination was excellent. Pongal and Vada tasted purely homemade.</p>
+                <div class="customer-name">- Priya Nathan</div>
+            </div>
+
+        </div>
+
+        <button class="nav-btn next-btn" id="nextStoryBtn">&#10095;</button>
+    </div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        
+        <div class="footer-column footer-left">
+            <p class="footer-label">Switch to our app for a better experience</p>
+            <div class="app-downloads">
+                <a href="#" class="app-link-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                </a>
+                <a href="#" class="app-link-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-column footer-center">
+            <a href="#" class="footer-logo-link">
+                <div class="footer-brand">Srizz</div>
+            </a>
+            <p class="copyright-text">Copyright &copy; 2000-2026 IGP.com. All rights reserved.</p>
+        </div>
+
+        <div class="footer-column footer-right">
+            <p class="footer-label">Follow us on:</p>
+            <div class="social-interactive-box">
+                <a href="#" class="social-item-icon fb"><i>f</i></a>
+                <a href="#" class="social-item-icon tw"><i>𝕏</i></a>
+                <a href="#" class="social-item-icon insta"><i>📸</i></a>
+                <a href="#" class="social-item-icon in"><i>in</i></a>
+                <a href="#" class="social-item-icon yt"><i>▶</i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-payment-bar">
+        <p>Payment Methods:</p>
+
+<div class="payment-gateway-icons">
+
+    <a href="#" class="pay-card-link">
+        <img src="images/payment/visa.png" alt="Visa" class="pay-img">
+    </a>
+
+    <a href="#" class="pay-card-link">
+        <img src="images/payment/mastercard.png" alt="Mastercard" class="pay-img">
+    </a>
+
+    <a href="#" class="pay-card-link">
+        <img src="images/payment/rupay.png" alt="RuPay" class="pay-img">
+    </a>
+
+    <a href="#" class="pay-card-link">
+        <img src="images/payment/upi.png" alt="UPI" class="pay-img">
+    </a>
+
+</div>
+
+</div>
+
+
+<script>
+
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+
+let currentSlide = 0;
+let autoSlide;
+
+function showSlide(index){
+
+    slides.forEach((slide)=>{
+        slide.classList.remove("active");
+    });
+
+    dots.forEach((dot)=>{
+        dot.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+
+    currentSlide = index;
+}
+
+function nextSlide(){
+
+    currentSlide++;
+
+    if(currentSlide >= slides.length){
+        currentSlide = 0;
+    }
+
+    showSlide(currentSlide);
+
+}
+
+function startSlider(){
+
+    autoSlide = setInterval(nextSlide,3000);
+
+}
+
+function stopSlider(){
+
+    clearInterval(autoSlide);
+
+}
+
+dots.forEach((dot,index)=>{
+
+    dot.addEventListener("click",()=>{
+
+        stopSlider();
+
+        showSlide(index);
+
+        startSlider();
+
+    });
+
+});
+
+const slider = document.querySelector(".hero-slider");
+
+slider.addEventListener("mouseenter",stopSlider);
+
+slider.addEventListener("mouseleave",startSlider);
+
+showSlide(0);
+
+startSlider();
+
+const cuisineData = {
+
+indian:[
+{
+name:"Chettinad Chicken Biryani",
+image:"images/indian/indian1.png",
+price:"₹299",
+rating:"4.8"
+},
+{
+name:"Butter Chicken",
+image:"images/indian/indian2.png",
+price:"₹259",
+rating:"4.7"
+},
+{
+name:"Masala Dosa",
+image:"images/indian/indian3.png",
+price:"₹149",
+rating:"4.6"
+},
+{
+name:"Pani Puri",
+image:"images/indian/indian4.png",
+price:"₹99",
+rating:"4.5"
+},
+{
+name:"Samosa",
+image:"images/indian/indian5.png",
+price:"₹79",
+rating:"4.5"
+},
+{
+name:"Tandoori Chicken",
+image:"images/indian/indian6.png",
+price:"₹279",
+rating:"4.8"
+},
+{
+name:"Chole Bhature",
+image:"images/indian/indian7.png",
+price:"₹169",
+rating:"4.6"
+},
+{
+name:"Gulab Jamun",
+image:"images/indian/indian8.png",
+price:"₹119",
+rating:"4.7"
+}
+],
+
+chinese:[
+{name:"Dim Sum",image:"images/chinese/chinese1.png",price:"₹249",rating:"4.8"},
+{name:"Sweet & Sour Chicken",image:"images/chinese/chinese2.png",price:"₹299",rating:"4.7"},
+{name:"Chow Mein",image:"images/chinese/chinese3.png",price:"₹229",rating:"4.6"},
+{name:"Peking Duck",image:"images/chinese/chinese4.png",price:"₹399",rating:"4.9"},
+{name:"Spring Rolls",image:"images/chinese/chinese5.png",price:"₹179",rating:"4.6"},
+{name:"Mapo Tofu",image:"images/chinese/chinese6.png",price:"₹219",rating:"4.5"},
+{name:"Fried Rice",image:"images/chinese/chinese7.png",price:"₹199",rating:"4.7"},
+{name:"Wonton Soup",image:"images/chinese/chinese8.png",price:"₹169",rating:"4.5"}
+],
+
+italian:[
+{name:"Neapolitan Pizza",image:"images/italian/italian1.png",price:"₹349",rating:"4.9"},
+{name:"Spaghetti Carbonara",image:"images/italian/italian2.png",price:"₹299",rating:"4.8"},
+{name:"Lasagna",image:"images/italian/italian3.png",price:"₹279",rating:"4.7"},
+{name:"Risotto",image:"images/italian/italian4.png",price:"₹259",rating:"4.6"},
+{name:"Bruschetta",image:"images/italian/italian5.png",price:"₹189",rating:"4.5"},
+{name:"Tiramisu",image:"images/italian/italian6.png",price:"₹219",rating:"4.8"},
+{name:"Caprese Salad",image:"images/italian/italian7.png",price:"₹199",rating:"4.5"},
+{name:"Ravioli",image:"images/italian/italian8.png",price:"₹249",rating:"4.7"}
+],
+
+mexican:[
+{name:"Tacos",image:"images/mexican/mexican1.png",price:"₹249",rating:"4.8"},
+{name:"Enchiladas",image:"images/mexican/mexican2.png",price:"₹279",rating:"4.7"},
+{name:"Guacamole & Chips",image:"images/mexican/mexican3.png",price:"₹199",rating:"4.6"},
+{name:"Quesadilla",image:"images/mexican/mexican4.png",price:"₹259",rating:"4.7"},
+{name:"Burrito",image:"images/mexican/mexican5.png",price:"₹289",rating:"4.8"},
+{name:"Fajitas",image:"images/mexican/mexican6.png",price:"₹299",rating:"4.7"},
+{name:"Churros",image:"images/mexican/mexican7.png",price:"₹179",rating:"4.6"},
+{name:"Chiles Rellenos",image:"images/mexican/mexican8.png",price:"₹269",rating:"4.7"}
+]
+
+};
+
+const cuisineTrack = document.querySelector(".cuisine-track");
+const cuisineTabs = document.querySelectorAll(".cuisine-tab");
+
+let currentCategory = "indian";
+let startIndex = 0;
+
+function loadCuisine(){
+
+    cuisineTrack.innerHTML = "";
+
+    const items = cuisineData[currentCategory];
+
+    for(let i=startIndex;i<startIndex+4 && i<items.length;i++){
+
+        cuisineTrack.innerHTML += `
+        <div class="cuisine-card">
+
+            <div class="cuisine-heart">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <img src="${items[i].image}">
+
+            <div class="cuisine-info">
+
+                <h3>${items[i].name}</h3>
+
+                <div class="cuisine-meta">
+
+                    <span class="cuisine-price">${items[i].price}</span>
+
+                    <span class="cuisine-rating">
+                        ⭐ ${items[i].rating}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>`;
+    }
+}
+
+loadCuisine();
+
+cuisineTabs.forEach(tab=>{
+
+    tab.addEventListener("click",()=>{
+
+        cuisineTabs.forEach(btn=>btn.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        currentCategory = tab.dataset.category;
+
+        startIndex = 0;
+
+        loadCuisine();
+
+    });
+
+});
+
+document.querySelector(".right-arrow").onclick=()=>{
+
+    if(startIndex < 4){
+
+        startIndex += 4;
+
+        loadCuisine();
+
+    }
+
+};
+
+document.querySelector(".left-arrow").onclick=()=>{
+
+    if(startIndex > 0){
+
+        startIndex -= 4;
+
+        loadCuisine();
+
+    }
+
+};
+
+const favToast = document.getElementById("favToast");
+
+document.addEventListener("click",function(e){
+
+    const heart = e.target.closest(".cuisine-heart");
+
+    if(!heart) return;
+
+    heart.classList.toggle("active");
+
+    const icon = heart.querySelector("i");
+
+    if(heart.classList.contains("active")){
+
+        icon.classList.remove("fa-regular");
+        icon.classList.add("fa-solid");
+
+        favToast.innerHTML="❤️ Added to Favorites";
+
+    }else{
+
+        icon.classList.remove("fa-solid");
+        icon.classList.add("fa-regular");
+
+        favToast.innerHTML="🤍 Removed from Favorites";
+    }
+
+    favToast.classList.add("show");
+
+    clearTimeout(window.favTimer);
+
+    window.favTimer=setTimeout(()=>{
+        favToast.classList.remove("show");
+    },2000);
+
+});
+
+
+const extras = document.querySelectorAll(".extra");
+
+const showMoreBox = document.getElementById("showMoreBox");
+const showLessBox = document.getElementById("showLessBox");
+
+const showMoreBtn = document.getElementById("showMoreBtn");
+const showLessBtn = document.getElementById("showLessBtn");
+
+let expanded = false;
+
+showMoreBtn.onclick = () => {
+
+    expanded = true;
+
+    // show extra rows
+    extras.forEach(el => el.style.display = "flex");
+
+    // swap buttons
+    showMoreBox.classList.add("hide");
+    showLessBox.classList.remove("hide");
+};
+
+showLessBtn.onclick = () => {
+
+    expanded = false;
+
+    // hide extra rows
+    extras.forEach(el => el.style.display = "none");
+
+    // swap back
+    showLessBox.classList.add("hide");
+    showMoreBox.classList.remove("hide");
+};
+document.getElementById('searchBtn').addEventListener('click', function() {
+    const offersSection = document.getElementById('offersSection');
+    if (offersSection.style.display === 'none' || offersSection.style.display === '') {
+        offersSection.style.display = 'block';
+    } else {
+        offersSection.style.display = 'none';
+    }
+});
+
+
+
+const container = document.getElementById('storiesContainer');
+const nextBtn = document.getElementById('nextStoryBtn');
+const prevBtn = document.getElementById('prevStoryBtn');
+
+if (container && nextBtn && prevBtn) {
+    const getScrollAmount = () => {
+        const card = container.querySelector('.story-card');
+        return card ? card.clientWidth + 30 : 320; 
+    };
+
+    nextBtn.addEventListener('click', () => {
+        container.scrollLeft += getScrollAmount();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        container.scrollLeft -= getScrollAmount();
+    });
+}
+
+// Footer links top scrolling configuration
+document.querySelectorAll('.main-footer a[href="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+
+
+
+</body>
+</html>
